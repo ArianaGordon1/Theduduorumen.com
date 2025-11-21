@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathway Docs - Request Services</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-container">
+    <div class="logo">Pathway Docs</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="#">Services ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="register.html">Request Services</a></li>
+        </ul>
+      </li>
+      <li><a href="register.html" class="contact-btn">Request Services</a></li>
+    </ul>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+  </div>
+</header>
+
+<main>
+  <form class="service-form" id="serviceForm" name="service-request" method="POST" data-netlify="true" enctype="multipart/form-data">
+    
+    <!-- Netlify Hidden Input -->
+    <input type="hidden" name="form-name" value="service-request">
+    <input type="hidden" name="totalPrice" id="totalPriceInput">
+
+    <h2>GKS / Direct Entry Service Request</h2>
+
+    <!-- Step 1: Who is filling -->
+    <fieldset>
+      <legend>Who is filling this form?</legend>
+      <label><input type="radio" name="fillerType" value="self" required> I am filling for myself</label>
+      <label><input type="radio" name="fillerType" value="other"> I am filling for someone else</label>
+    </fieldset>
+
+    <!-- Filler Info -->
+    <div id="fillerInfo" style="display:none;">
+      <label>
+        Name of Filler:
+        <input type="text" name="fillerName" id="fillerName">
+      </label>
+      <label>
+        Filler Email:
+        <input type="email" name="fillerEmail" id="fillerEmail">
+      </label>
+      <label>
+        Filler Phone:
+        <input type="tel" name="fillerPhone" id="fillerPhone">
+      </label>
+    </div>
+
+    <!-- Person Info -->
+    <fieldset>
+      <legend>Who is this for?</legend>
+      <label>
+        Full Name:
+        <input type="text" name="personName" required>
+      </label>
+      <label>
+        Address:
+        <input type="text" name="personAddress" required>
+      </label>
+      <label>
+        Age:
+        <input type="number" name="personAge" required>
+      </label>
+      <label>
+        Phone(s):
+        <input type="text" name="personPhone">
+      </label>
+      <label>
+        Passport Photo:
+        <input type="file" name="passportPhoto" accept="image/*" required>
+      </label>
+      <label>
+        <input type="checkbox" name="letterOfAuthorization" id="letterAuth"> Letter of Authorization (required if someone else is submitting)
+      </label>
+      <label>
+        Do you have an international passport?
+        <select name="hasPassport" required>
+          <option value="">Select</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="seekServices">Seek services anyway</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <!-- Step 2: Status & Application Type -->
+    <fieldset>
+      <legend>Applicant Status</legend>
+      <label>
+        Current Status:
+        <select name="status" required>
+          <option value="">Select</option>
+          <option value="student">Student</option>
+          <option value="worker">Worker</option>
+          <option value="selfEmployed">Self-employed</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+
+      <label>
+        Application Type:
+        <select name="applicationType" id="applicationType" required>
+          <option value="">Select</option>
+          <option value="gks">GKS Scholarship</option>
+          <option value="directEntry">Direct Entry</option>
+        </select>
+      </label>
+
+      <label>
+        Level of Study:
+        <select name="studyLevel" required>
+          <option value="">Select</option>
+          <option value="undergrad">Undergraduate</option>
+          <option value="postgrad">Postgraduate</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <!-- Step 3: Services -->
+    <fieldset>
+      <legend>Select Services Needed</legend>
+      <label><input type="checkbox" name="service" value="consultation" data-price="5000"> Consultation (General)</label>
+      <label><input type="checkbox" name="service" value="notarization" data-price="15000"> Notarization (High Court)</label>
+      <label><input type="checkbox" name="service" value="writing" data-price="50000"> Writing Services (Study Plan/SOP)</label>
+      <label><input type="checkbox" name="service" value="remittance" data-price="1000"> Remittance Generation</label>
+      <label><input type="checkbox" name="service" value="authentication" data-price="50000"> Document Authentication (MOE/MOFA)</label>
+      <label><input type="checkbox" name="service" value="affidavits" data-price="8000"> Affidavits Support</label>
+      <label><input type="checkbox" name="service" value="ctc" data-price="3000"> CTC Stamping</label>
+      <label><input type="checkbox" name="service" value="embassyLegalization" data-price="6000"> Embassy Legalization (Korean)</label>
+      <label><input type="checkbox" name="service" value="courierNigeria" data-price="8000"> Courier within Nigeria</label>
+      <label><input type="checkbox" name="service" value="courierKorea" data-price="110000"> Courier to Korea</label>
+      <label><input type="checkbox" name="service" value="cv" data-price="30000"> CV / Resume Organizing</label>
+
+      <!-- Portfolio (Direct Entry) -->
+      <div id="portfolioOptions" style="display:none; margin-left:20px;">
+        <label><input type="radio" name="portfolio" value="animated" data-price="180000"> Animated Portfolio</label>
+        <label><input type="radio" name="portfolio" value="normal" data-price="90000"> Normal Portfolio</label>
+        <label><input type="radio" name="portfolio" value="video" data-price="250000"> Video Portfolio</label>
+        <label><input type="radio" name="portfolio" value="award" data-price="700000"> Award-winning Portfolio</label>
+      </div>
+
+      <label><input type="checkbox" name="service" value="photocopyColor" data-price="300"> Photocopying (Color)</label>
+      <label><input type="checkbox" name="service" value="photocopyBW" data-price="100"> Photocopying (B&W)</label>
+    </fieldset>
+
+    <!-- Step 4: Personal Info -->
+    <label>
+      City:
+      <input type="text" name="city" required>
+    </label>
+
+    <label>
+      Country:
+      <input type="text" name="country" value="Nigeria" readonly>
+    </label>
+
+    <label>
+      Total Budget (₦):
+      <input type="number" name="budget" required>
+    </label>
+
+    <p>Total Estimated Price: ₦<span id="totalPrice">0</span></p>
+
+    <label>
+      <input type="checkbox" name="terms" required> I accept the <a href="#">Terms & Conditions</a>
+    </label>
+
+    <button type="submit" class="cta-btn">Submit Request</button>
+
+  </form>
+</main>
+
+<script src="form.js"></script>
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => { navLinks.classList.toggle('show'); });
+
+  // Conditional fields & required toggle
+  const serviceForm = document.getElementById('serviceForm');
+  const fillerRadios = serviceForm.querySelectorAll('input[name="fillerType"]');
+  const fillerInfoDiv = document.getElementById('fillerInfo');
+  const letterAuth = document.getElementById('letterAuth');
+  const fillerName = document.getElementById('fillerName');
+  const fillerEmail = document.getElementById('fillerEmail');
+  const fillerPhone = document.getElementById('fillerPhone');
+  const applicationType = document.getElementById('applicationType');
+  const portfolioOptions = document.getElementById('portfolioOptions');
+  const checkboxes = serviceForm.querySelectorAll('input[type="checkbox"][name="service"]');
+  const radiosPortfolio = serviceForm.querySelectorAll('input[name="portfolio"]');
+  const totalPriceElement = document.getElementById('totalPrice');
+  const totalPriceInput = document.getElementById('totalPriceInput');
+
+  // Filler fields toggle
+  fillerRadios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      const required = radio.value === 'other';
+      fillerInfoDiv.style.display = required ? 'block' : 'none';
+      letterAuth.required = required;
+      fillerName.required = required;
+      fillerEmail.required = required;
+      fillerPhone.required = required;
+    });
+  });
+
+  // Show portfolio options for Direct Entry
+  applicationType.addEventListener('change', () => {
+    portfolioOptions.style.display = (applicationType.value === 'directEntry') ? 'block' : 'none';
+  });
+
+  // Calculate total price
+  function updateTotal() {
+    let total = 0;
+    checkboxes.forEach(box => { if (box.checked) total += parseInt(box.dataset.price); });
+    radiosPortfolio.forEach(box => { if (box.checked) total += parseInt(box.dataset.price); });
+    total += 6000; // document collection
+    const serviceCharge = Math.max(total * 0.25, 15000);
+    total += serviceCharge;
+    total *= 1.075; // VAT
+    const roundedTotal = Math.round(total);
+    totalPriceElement.textContent = roundedTotal.toLocaleString();
+    totalPriceInput.value = roundedTotal;
+  }
+
+  // Event listeners
+  checkboxes.forEach(box => box.addEventListener('change', updateTotal));
+  radiosPortfolio.forEach(box => box.addEventListener('change', updateTotal));
+
+  serviceForm.addEventListener('submit', function(e) {
+    updateTotal();
+    alert('Form submitted successfully! Total estimated price: ₦' + totalPriceElement.textContent);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathway Docs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">Pathway Docs</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">Services ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="legalization.html">Document Legalization</a></li>
+          <li><a href="writing.html">Writing Assistance</a></li>
+          <li><a href="courier.html">Courier & Logistics</a></li>
+          <li><a href="gks.html">GKS Package</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="register.html">Register</a></li>
+      <li><a href="contact.html" class="contact-btn">Contact</a></li>
+    </ul>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>Documents. Legalized. Simplified.</h1>
+    <p>We handle authentication, legalization, writing services, and more — on your behalf.</p>
+    <a href="contact.html" class="cta-btn">Get Started</a>
+  </div>
+
+  <div class="hero-image">
+    <img src="images/hero.png" alt="Pathway Docs Hero">
+  </div>
+</header>
+
+<!-- ABOUT SECTION -->
+<section class="about">
+  <h2>About Pathway Docs</h2>
+  <p>At Pathway Docs, we make complex document processes simple. From authentication to visa support, we handle everything so you don’t have to.</p>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services">
+  <h2>Our Services</h2>
+  <div class="service-cards">
+
+    <div class="card">
+      <img src="images/doc10.png" alt="Document Legalization">
+      <h3>Document Legalization</h3>
+      <p>Authentication, notarization, embassy legalization, and more.</p>
+    </div>
+
+    <div class="card">
+      <img src="images/doc11.png" alt="Writing Assistance">
+      <h3>Writing Assistance</h3>
+      <p>Statement of Purpose, study plans, references and more.</p>
+    </div>
+
+    <div class="card">
+      <img src="images/doc12.png" alt="Courier & Logistics">
+      <h3>Courier & Logistics</h3>
+      <p>Pick-up, drop-off, scanning, emailing documents, and secure handling.</p>
+    </div>
+
+    <div class="card">
+      <img src="images/doc13.png" alt="GKS Document Package">
+      <h3>GKS Document Package</h3>
+      <p>Complete Global Korea Scholarship application preparation support.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS SECTION -->
+<section class="process">
+  <h2>How It Works</h2>
+  <div class="steps">
+    <div class="step">
+      <h3>Step 1</h3>
+      <p>Send us your documents or application requirements.</p>
+    </div>
+    <div class="step">
+      <h3>Step 2</h3>
+      <p>We process, authenticate, and organize your documents.</p>
+    </div>
+    <div class="step">
+      <h3>Step 3</h3>
+      <p>Receive your ready-to-submit documents or guidance for next steps.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <h2>What Our Clients Say</h2>
+  <div class="testimonial-cards">
+    <div class="testimonial">
+      <p>"Pathway Docs made the whole process so easy!"</p>
+      <h4>- Client Name</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Highly professional and reliable."</p>
+      <h4>- Client Name</h4>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Pathway Docs. Documents. Legalized. Simplified.</p>
+</footer>
+
+<!-- JS for Mobile Menu -->
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>
